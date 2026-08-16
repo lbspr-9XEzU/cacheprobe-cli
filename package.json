@@ -1,0 +1,14 @@
+{
+  "name": "cacheprobe-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Probe HTTP cache headers for a URL list and report freshness, age, and validators.",
+  "author": "Rachel Ong",
+  "license": "MIT",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/"
+  }
+}
