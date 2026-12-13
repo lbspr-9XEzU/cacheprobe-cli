@@ -28,6 +28,13 @@ test('parseCacheControl records restrictive flags', () => {
   assert.equal(directives.immutable, true);
 });
 
+test('unknown directives are ignored', () => {
+  const directives = parseCacheControl('max-age=30, x-vendor-hint=1, surrogate-key="a b"');
+  assert.equal(directives.maxAge, 30);
+  assert.equal(directives.visibility, null);
+  assert.equal(directives.noStore, false);
+});
+
 test('invalid header values become null', () => {
   assert.equal(parseSeconds('abc'), null);
   assert.equal(parseSeconds('-5'), null);
